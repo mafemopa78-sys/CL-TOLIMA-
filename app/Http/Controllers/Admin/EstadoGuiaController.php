@@ -12,8 +12,9 @@ class EstadoGuiaController extends Controller
 {
     public function index()
     {
-        $estadoGuias = EstadoGuia::with('guia')->orderBy('id', 'desc')->paginate(10);
-        $guias       = Guia::orderBy('num_guias')->get();
+        /* $estadoGuias = EstadoGuia::with('id')->orderBy('id', 'desc')->paginate(10); */
+        $estadoGuias = EstadoGuia::all()->sortByDesc('id');
+        $guias       = Guia::orderBy('id')->get();
 
         return view('admin.estado_guia.index', compact('estadoGuias', 'guias'));
     }
@@ -21,21 +22,20 @@ class EstadoGuiaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'fecha_estado' => 'required|date',
-            'estado'       => 'required|string|max:255',
-            'descripcion'  => 'required|string|min:10|max:255',
-            'id_guia'      => 'required|exists:guias,id_guias',
+
+            'estado'      => 'required|string|max:255',
+            'descripcion' => 'required|string|min:10|max:255',  
+            'id_guia'     => 'required|exists:guias,id',      // Corregido a 'id'
         ], [
-            'fecha_estado.required' => 'La fecha del estado es obligatoria.',
-            'estado.required'       => 'El estado es obligatorio.',
-            'descripcion.required'  => 'La descripción es obligatoria.',
-            'descripcion.min'       => 'La descripción debe tener al menos 10 caracteres.',
-            'id_guia.required'      => 'La guía es obligatoria.',
-            'id_guia.exists'        => 'La guía seleccionada no existe.',
+            'estado.required'      => 'El estado es obligatorio.',
+            'descripcion.required' => 'La descripción es obligatoria.',
+            /*   'descripcion.min'      => 'La descripción debe tener al menos 10 caracteres.', */
+            'id_guia.required'     => 'La guía es obligatoria.',
+            'id_guia.exists'       => 'La guía seleccionada no existe.',
         ]);
 
         EstadoGuia::create([
-            'fecha_estado' => $request->fecha_estado,
+            'fecha_estado' => now(),
             'estado'       => $request->estado,
             'descripcion'  => $request->descripcion,
             'id_guia'      => $request->id_guia,
@@ -62,7 +62,8 @@ class EstadoGuiaController extends Controller
             'fecha_estado' => 'required|date',
             'estado'       => 'required|string|max:255',
             'descripcion'  => 'required|string|min:10|max:255',
-            'id_guia'      => 'required|exists:guias,id_guias',
+            /* 'id_guia'      => 'required|exists:guias,id_guias', */
+            'id_guia' => 'required|exists:guias,id',
         ], [
             'fecha_estado.required' => 'La fecha del estado es obligatoria.',
             'estado.required'       => 'El estado es obligatorio.',

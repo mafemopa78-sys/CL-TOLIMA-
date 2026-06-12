@@ -21,8 +21,6 @@ return new class extends Migration
             $table->foreignId('id_usuario')->constrained('usuarios');
 
             $table->timestamps();
-
-            
         });
     }
 

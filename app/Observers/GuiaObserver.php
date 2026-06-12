@@ -5,13 +5,14 @@ namespace App\Observers;
 use App\Models\Guia;
 use App\Models\EstadoGuia;
 use App\Models\User;
+use App\Models\Usuario;
 
 class GuiaObserver
 {
 
     public function created(Guia $guia): void
     {
-        // 1. Intentamos obtener el ID del usuario con sesión iniciada en la web
+        // 1. Intentamos obtener el ID del usuario con sesión iniciada en la web.
         $usuarioId = auth()->id();
 
         // 2. Si es NULL (significa que estamos en consola/seeder), buscamos el primer usuario disponible
